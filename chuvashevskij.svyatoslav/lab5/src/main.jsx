@@ -1,10 +1,15 @@
 import React, {StrictMode, useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import duneCover from '../assets/covers/dune.png';
+import masterCover from '../assets/covers/master.png';
+import sailsCover from '../assets/covers/sails.png';
+import solarisCover from '../assets/covers/solaris.png';
 import './styles.css';
 
 const books = [
   {
     id: 'solaris',
+    cover: solarisCover,
     title: 'Солярис',
     author: 'Станислав Лем',
     rating: 4.8,
@@ -14,6 +19,7 @@ const books = [
   },
   {
     id: 'dune',
+    cover: duneCover,
     title: 'Дюна',
     author: 'Фрэнк Герберт',
     rating: 4.9,
@@ -23,6 +29,7 @@ const books = [
   },
   {
     id: 'master',
+    cover: masterCover,
     title: 'Мастер и Маргарита',
     author: 'Михаил Булгаков',
     rating: 4.7,
@@ -32,6 +39,7 @@ const books = [
   },
   {
     id: 'sails',
+    cover: sailsCover,
     title: 'Алые паруса',
     author: 'Александр Грин',
     rating: 4.6,
@@ -44,11 +52,11 @@ const books = [
 const labels = {title: 'Название', price: 'Цена', rating: 'Рейтинг'};
 
 function BookCard({book}) {
-  const {id, title, author, description, rating, price} = book;
+  const {cover, title, author, description, rating, price} = book;
   return (
     <li data-testid="book-card">
       <img
-        src={`./covers/${id}.png`}
+        src={cover}
         alt={`Обложка книги «${title}»`}
         width="360"
         height="480"
