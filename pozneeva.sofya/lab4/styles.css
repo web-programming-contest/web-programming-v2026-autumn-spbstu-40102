@@ -1,0 +1,270 @@
+:root {
+  --background: #100b0d;
+  --surface: #1b1115;
+  --surface-light: #29151c;
+  --border: #54202c;
+  --red: #a51d35;
+  --red-hover: #d12b49;
+  --text: #e8dadd;
+  --text-muted: #a98d94;
+  --shadow: rgb(0 0 0 / 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
+  background:
+    radial-gradient(ellipse at top, #32151e 0%, transparent 55%),
+    var(--background);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.3px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #541827, #2b1018);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  border-color: var(--red-hover);
+  background: linear-gradient(145deg, #a51d35, #651426);
+  box-shadow: 0 0 12px rgb(209 43 73 / 0.35);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  outline: none;
+  background: #100b0d;
+  color: var(--text);
+  font-size: 15px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--red-hover);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  color: #e5bfc7;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 0 0 12px rgb(165 29 53 / 0.35);
+}
+
+h1 {
+  margin: 0 0 35px;
+  font-size: 38px;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+.app {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.restaurant-form-section {
+  width: min(520px, 100%);
+  margin: 0 auto 35px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #24151b, #150d11);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+dialog h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.restaurant-form-section h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.restaurant-form,
+.dish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+label {
+  color: #d5a5af;
+}
+
+input:focus {
+  border-color: var(--red-hover);
+  box-shadow: 0 0 8px rgb(209 43 73 / 0.3);
+}
+
+input::placeholder {
+  color: #75545d;
+}
+
+.restaurant-list-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.restaurant-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin: 20px auto 35px;
+  padding: 0;
+  list-style: none;
+}
+
+.restaurant-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #24151b, #150d11);
+  box-shadow: 0 8px 20px var(--shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.restaurant-card:hover {
+  border-color: var(--red);
+  box-shadow: 0 8px 25px rgb(165 29 53 / 0.2);
+}
+
+.restaurant-name {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  color: #d88a9a;
+  font-size: 25px;
+}
+
+.menu-count {
+  color: var(--text-muted);
+}
+
+.menu-title {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.menu-list {
+  margin: 20px 0;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+.menu-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgb(84 32 44 / 0.4);
+}
+
+.menu-list span {
+  color: var(--text);
+}
+
+.delete-dish {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.delete-restaurant {
+  margin-top: 14px;
+}
+
+[hidden] {
+  display: none;
+}
+
+dialog {
+  width: min(420px, calc(100% - 30px));
+  padding: 30px;
+  border: 1px solid var(--red);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #29151c, #120b0e);
+  color: var(--text);
+  box-shadow: 0 15px 50px #000;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (width <= 600px) {
+  body {
+    padding: 25px 12px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .restaurant-list {
+    grid-template-columns: 1fr;
+  }
+
+  .restaurant-form-section {
+    padding: 20px;
+  }
+
+  dialog {
+    padding: 20px;
+  }
+}

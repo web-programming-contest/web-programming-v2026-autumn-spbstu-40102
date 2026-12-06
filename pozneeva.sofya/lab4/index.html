@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Список ресторанов</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Список ресторанов</h1>
+
+      <section class="restaurant-form-section" aria-labelledby="form-title">
+        <h2 id="form-title">Добавить ресторан</h2>
+        <form class="restaurant-form" data-testid="entity-form">
+          <label for="restaurantName">Название ресторана:</label>
+          <input
+            type="text"
+            id="restaurantName"
+            name="name"
+            placeholder="Название ресторана"
+            required
+          />
+          <button type="submit">Добавить ресторан</button>
+        </form>
+      </section>
+
+      <section class="restaurants-section" aria-label="Рестораны">
+        <div class="restaurant-list-controls">
+          <button
+            class="show-restaurants"
+            id="showRestaurants"
+            type="button"
+            title="Показать рестораны"
+            hidden
+          >
+            ▼
+          </button>
+          <button
+            class="hide-restaurants"
+            id="hideRestaurants"
+            type="button"
+            title="Скрыть рестораны"
+          >
+            ▲
+          </button>
+        </div>
+
+        <ul
+          class="restaurant-list"
+          id="restaurantList"
+          data-testid="entity-list"
+        ></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
