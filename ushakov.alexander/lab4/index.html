@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторная работа 4</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Книга рецептов</h1>
+      <form data-testid="entity-form">
+        <h2>Новый рецепт</h2>
+
+        <label>
+          Название:
+          <input
+            type="text"
+            name="title"
+            data-testid="entity-title-input"
+            required
+          />
+        </label>
+
+        <label>
+          Ингредиенты:
+          <textarea
+            name="ingredients"
+            data-testid="entity-ingredients-input"
+            rows="4"
+          ></textarea>
+        </label>
+
+        <label>
+          Шаги приготовления:
+          <textarea
+            name="steps"
+            data-testid="entity-steps-input"
+            rows="4"
+          ></textarea>
+        </label>
+
+        <button type="submit">Добавить рецепт</button>
+      </form>
+      <section
+        data-testid="entity-list"
+        aria-label="Список элементов"
+      ></section>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

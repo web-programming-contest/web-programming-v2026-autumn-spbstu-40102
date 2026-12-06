@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f1ea;
+  color: #100606;
+  padding: 24px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+[data-testid='entity-form'] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 460px;
+  margin: 0 auto 32px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgb(0 0 0 / 0.08);
+}
+
+[data-testid='entity-form'] label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d3d3d;
+}
+
+[data-testid='entity-form'] input,
+[data-testid='entity-form'] textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #d5cfc4;
+  border-radius: 8px;
+  background: #fbfaf7;
+}
+
+[data-testid='entity-form'] textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+[data-testid='entity-form'] button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #2e7d32;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-testid='entity-list'] {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h2 {
+  padding-bottom: 9px;
+  border-bottom: 3px solid #537655;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.card-heading-ingredients {
+  color: #707070;
+}
+
+.card-heading-steps {
+  color: #707070;
+}
+
+.card ul,
+.card ol {
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.card-actions button {
+  padding: 8px 11px;
+  border: none;
+  border-radius: 7px;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-actions [data-action^='add-'] {
+  background: #537655;
+}
+
+.card-actions [data-action^='add-']:hover {
+  background: #3e5b42;
+}
+
+.card-actions [data-action^='remove-'] {
+  background: #c9342e;
+}
+
+.card-actions [data-action^='remove-']:hover {
+  background: #aa2924;
+}
+
+.card-actions-delete {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 3px solid #537655;
+}
+
+.card-actions-delete button {
+  width: 100%;
+  background: #c9342e;
+}
+
+.card-actions-delete button:hover {
+  background: #aa2924;
+}
+
+[data-testid='entity-form'] button:hover {
+  background: #256428;
+}
