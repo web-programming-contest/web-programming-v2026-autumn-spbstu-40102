@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Каталог товаров с категориями, фильтрацией и группировкой."
+    />
+    <title>Каталог товаров</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="container header-content">
+        <p class="eyebrow">Лабораторная работа · Задача 4</p>
+        <h1>Каталог товаров</h1>
+        <p class="subtitle">
+          Управляйте товарами, категориями и ценами в одном месте
+        </p>
+        <div class="header-stats">
+          <div class="header-stat">
+            <span class="header-stat-value" id="header-product-count">0</span>
+            <span class="header-stat-label">товаров</span>
+          </div>
+          <div class="header-stat">
+            <span class="header-stat-value" id="header-category-count">0</span>
+            <span class="header-stat-label">категорий</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="panel" aria-labelledby="add-product-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Новая запись</p>
+            <h2 id="add-product-title">Добавить товар</h2>
+          </div>
+          <span class="section-icon" aria-hidden="true">＋</span>
+        </div>
+
+        <form id="product-form" class="form-grid">
+          <label>
+            ID товара
+            <input
+              id="product-id"
+              name="id"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Например, 101"
+              required
+            />
+          </label>
+          <label>
+            Название товара
+            <input
+              id="product-name"
+              name="name"
+              type="text"
+              maxlength="80"
+              placeholder="Например, Наушники"
+              required
+            />
+          </label>
+          <label>
+            Цена, ₽
+            <input
+              id="product-price"
+              name="price"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="Например, 3490"
+              required
+            />
+          </label>
+          <button class="button button-primary form-button" type="submit">
+            Добавить товар
+          </button>
+        </form>
+        <p id="product-form-message" class="form-message" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="add-category-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Управление категориями</p>
+            <h2 id="add-category-title">Добавить категорию товару</h2>
+          </div>
+          <span class="section-icon section-icon-purple" aria-hidden="true">
+            ◈
+          </span>
+        </div>
+
+        <form id="category-form" class="category-form">
+          <label>
+            Товар
+            <select id="category-product" name="productId" required>
+              <option value="">Выберите товар</option>
+            </select>
+          </label>
+          <label>
+            Название категории
+            <input
+              id="category-name"
+              name="category"
+              type="text"
+              maxlength="40"
+              placeholder="Например, Электроника"
+              required
+            />
+          </label>
+          <button class="button button-primary form-button" type="submit">
+            Добавить категорию
+          </button>
+        </form>
+        <p id="category-form-message" class="form-message" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="analysis-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Поиск и аналитика</p>
+            <h2 id="analysis-title">Фильтры и группировки</h2>
+          </div>
+          <span class="section-icon section-icon-green" aria-hidden="true">
+            ◫
+          </span>
+        </div>
+
+        <div class="tools-grid">
+          <label>
+            Товары в категории
+            <select id="category-filter">
+              <option value="">Все категории</option>
+            </select>
+          </label>
+          <label>
+            Цена выше, ₽
+            <input
+              id="price-filter"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="Например, 1000"
+            />
+          </label>
+          <button id="reset-filters" class="button button-secondary" type="button">
+            Сбросить фильтры
+          </button>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="analysis-card">
+            <div class="analysis-card-heading">
+              <span class="mini-icon mini-icon-blue" aria-hidden="true">▦</span>
+              <h3>По категориям</h3>
+            </div>
+            <div id="category-groups" class="group-list"></div>
+          </article>
+          <article class="analysis-card">
+            <div class="analysis-card-heading">
+              <span class="mini-icon mini-icon-purple" aria-hidden="true">₽</span>
+              <h3>По диапазонам цен</h3>
+            </div>
+            <div id="price-groups" class="group-list"></div>
+          </article>
+        </div>
+
+        <p class="storage-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          Изменения автоматически сохраняются в этом браузере
+        </p>
+      </section>
+
+      <section class="products-section" aria-labelledby="products-title">
+        <div class="section-heading products-heading">
+          <div>
+            <p class="eyebrow">Ваш ассортимент</p>
+            <h2 id="products-title">
+              Товары <span id="products-count" class="count-badge">0</span>
+            </h2>
+          </div>
+          <p id="results-caption" class="results-caption">Все товары</p>
+        </div>
+
+        <div id="products-list" class="products-grid"></div>
+        <p id="empty-state" class="empty-state" hidden>
+          Товары не найдены. Добавьте товар или измените параметры фильтрации.
+        </p>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <span>Лабораторная работа №4</span>
+      <span>HTML · CSS · JavaScript</span>
+    </footer>
+  </body>
+</html>
